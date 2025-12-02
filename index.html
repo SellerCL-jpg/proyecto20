@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SellerCL - Compra PDF</title>
+<style>
+  /* ======== Estilos Generales ======== */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #162447, #1f4068);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ======== Logo ======== */
+  .logo {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 30px 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  /* ======== Contenedor Principal ======== */
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .offer {
+    background: #ff1e1e;
+    padding: 15px 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    animation: flash 1.5s infinite;
+  }
+  @keyframes flash {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .countdown {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  /* ======== Botones ======== */
+  .btn {
+    background: #f9a826;
+    color: #000;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    margin: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .btn:hover { transform: scale(1.05); }
+  .btn-logo:hover { transform: scale(1.2); }
+
+  /* ======== Menú lateral ======== */
+  .menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  .bar {
+    display: block;
+    width: 30px;
+    height: 4px;
+    margin: 5px 0;
+    background-color: #fff;
+    transition: 0.4s;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100%;
+    background: #162447;
+    transition: 0.5s;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 999;
+    overflow-y: auto;
+  }
+  .sidebar.active { right: 0; }
+
+  .sidebar h2 { text-align: center; margin-bottom: 20px; }
+  .sidebar button {
+    width: 100%;
+    margin: 10px 0;
+    background: #f9a826;
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .sidebar button:hover { transform: scale(1.05); }
+
+  /* ======== Secciones Internas ======== */
+  .section { display: none; flex-direction: column; align-items: center; padding: 20px; }
+  .section.active { display: flex; }
+
+  /* ======== Reseñas ======== */
+  .review {
+    background: #1f4068;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+    width: 80%;
+    animation: drop 0.5s ease;
+  }
+  @keyframes drop {
+    0% { transform: translateY(-20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .review-stars { color: #f9a826; }
+
+  /* ======== FAQ ======== */
+  .faq-item {
+    background: #1f4068;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    width: 80%;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .faq-item:hover { background: #162447; }
+  .faq-answer {
+    display: none;
+    background: #162447;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+  }
+
+  .back-btn {
+    align-self: flex-start;
+    margin: 20px;
+    background: #f9a826;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Logo -->
+<div class="logo">SellerCL_</div>
+
+<!-- Contenedor Principal -->
+<div class="container" id="mainScreen">
+  <div class="offer">Un 30% de descuento</div>
+  <div class="countdown" id="countdown"></div>
+  <button class="btn btn-logo" onclick="window.open('https://cash.app/$Sariol5','_blank')">Pagar Ahora</button>
+  <button class="btn" onclick="window.open('https://instagram.com/direct/t/SellerCL_?message=Listo+ya+realice+el+pedido','_blank')">Enviar Comprobante</button>
+</div>
+
+<!-- Menú de 3 barras -->
+<div class="menu" onclick="toggleSidebar()">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <h2>Menú</h2>
+  <button onclick="openSection('reviews')">Reseñas</button>
+  <button onclick="openSection('faq')">Necesitas ayuda</button>
+</div>
+
+<!-- Sección Reseñas -->
+<div class="section" id="reviews">
+  <button class="back-btn" onclick="backToMain()">← Volver</button>
+  <h2>Reseñas</h2>
+  <div class="review">
+    <strong>Juan P.</strong><br>
+    <span class="review-stars">⭐⭐⭐⭐⭐</span><br>
+    ¡Excelente PDF! Muy claro y útil.
+  </div>
+  <div class="review">
+    <strong>Ana L.</strong><br>
+    <span class="review-stars">⭐⭐⭐⭐</span><br>
+    Me ayudó mucho, lo recomiendo.
+  </div>
+  <div class="review">
+    <strong>Carlos R.</strong><br>
+    <span class="review-stars">⭐⭐⭐⭐⭐</span><br>
+    Muy completo y fácil de entender.
+  </div>
+</div>
+
+<!-- Sección FAQ -->
+<div class="section" id="faq">
+  <button class="back-btn" onclick="backToMain()">← Volver</button>
+  <h2>Preguntas Frecuentes</h2>
+  <div class="faq-item">¿Cómo pago?</div>
+  <div class="faq-answer"><img src="https://via.placeholder.com/250x80.png?text=Cashtag+Ejemplo" alt="Cashtag de ejemplo"></div>
+  <div class="faq-item">¿Cuándo recibiré el PDF?</div>
+  <div class="faq-answer">Una vez envíes el comprobante, te responderé por Instagram con el PDF.</div>
+  <div class="faq-item">¿Puedo pedir reembolso?</div>
+  <div class="faq-answer">No, la venta es definitiva después de enviar el comprobante.</div>
+</div>
+
+<script>
+  // ======== Sidebar ========
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); }
+  function openSection(section) {
+    document.getElementById('mainScreen').style.display = 'none';
+    document.getElementById('sidebar').classList.remove('active');
+    document.getElementById(section).classList.add('active');
+  }
+  function backToMain() {
+    document.getElementById('mainScreen').style.display = 'flex';
+    document.getElementById('reviews').classList.remove('active');
+    document.getElementById('faq').classList.remove('active');
+  }
+
+  // ======== FAQ toggle ========
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const answer = item.nextElementSibling;
+      answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+    });
+  });
+
+  // ======== Contador 3 horas ========
+  function setRandomCountdown() {
+    const countdownEl = document.getElementById('countdown');
+    const hours = Math.floor(Math.random() * 3); // 0-2
+    const minutes = Math.floor(Math.random() * 60);
+    const seconds = Math.floor(Math.random() * 60);
+    countdownEl.innerText = `Oferta válida por ${hours}h ${minutes}m ${seconds}s`;
+  }
+  setRandomCountdown();
+</script>
+
+</body>
+</html>
